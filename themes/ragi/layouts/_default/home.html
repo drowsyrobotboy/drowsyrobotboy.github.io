@@ -1,0 +1,82 @@
+{{ define "main" }}
+<div class="rb-page">
+  <main>
+    <section class="rb-hero rb-hero--poster">
+      {{ with site.Params.logo }}
+      <img class="rb-hero-logo" src="{{ . | relURL }}" alt="{{ site.Title }} logo">
+      {{ end }}
+      <h1 class="rb-hero-name">{{ site.Title }}<span class="rb-dot">.</span></h1>
+      {{ with site.Params.heroRole }}
+      <p class="rb-hero-role">{{ . }}</p>
+      {{ end }}
+      <div class="rb-poster-grid{{ if not site.Params.portrait }} rb-poster-grid--solo{{ end }}">
+        <div class="rb-hero-intro">
+          {{ with site.Params.customIntro }}{{ . | safeHTML }}{{ end }}
+          {{ .Content }}
+          {{ with site.Params.customContact }}
+          <p class="rb-hero-contact">{{ . | safeHTML }}</p>
+          {{ end }}
+        </div>
+        {{ with site.Params.portrait }}
+        <img class="rb-portrait" src="{{ . | relURL }}" alt="Portrait of {{ site.Title }}">
+        {{ end }}
+      </div>
+      {{ $hasExp := gt (len (.Params.experience | default slice)) 0 }}
+      {{ $scrollTarget := cond $hasExp "rb-experience" "rb-posts" }}
+      {{ $scrollLabel := cond $hasExp "scroll" "scroll for posts" }}
+      <button class="rb-scroll-cue" type="button"
+              onclick="document.getElementById('{{ $scrollTarget }}').scrollIntoView({ behavior: 'smooth' });">
+        <span class="rb-arrow">&darr;</span><span>{{ $scrollLabel }}</span>
+      </button>
+    </section>
+
+    {{ with .Params.experience }}
+    <div class="rb-exp" id="rb-experience">
+      {{ if or $.Params.expTitle $.Params.expIntro }}
+      <div class="rb-exp-intro">
+        {{ with $.Params.expTitle }}<h2 class="rb-exp-intro-title">{{ . }}</h2>{{ end }}
+        {{ with $.Params.expIntro }}<p class="rb-exp-intro-body">{{ . | safeHTML }}</p>{{ end }}
+      </div>
+      {{ end }}
+      {{ range $i, $e := . }}
+      <section class="rb-exp-section">
+        <div class="rb-exp-inner">
+          <p class="rb-exp-label">{{ $e.label }}</p>
+          {{ with $e.heading }}<h2 class="rb-exp-heading">{{ . }}</h2>{{ end }}
+          {{ with $e.body }}<p class="rb-exp-body">{{ . | safeHTML }}</p>{{ end }}
+          {{ with $e.points }}
+          <div class="rb-exp-points">
+            {{ range . }}
+            <div class="rb-exp-point">
+              {{ with .title }}<h3 class="rb-exp-point-title">{{ . }}</h3>{{ end }}
+              {{ with .text }}<p class="rb-exp-point-text">{{ . | safeHTML }}</p>{{ end }}
+            </div>
+            {{ end }}
+          </div>
+          {{ end }}
+          {{ with $e.skills }}
+          <ul class="rb-exp-skills">
+            {{ range . }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{ if or .Params.contactTitle .Params.contactBody }}
+    <section class="rb-contact" id="rb-contact">
+      {{ with .Params.contactTitle }}<h2 class="rb-contact-title">{{ . }}</h2>{{ end }}
+      {{ with .Params.contactBody }}<p class="rb-contact-body">{{ . | safeHTML }}</p>{{ end }}
+    </section>
+    {{ end }}
+
+    <!-- <div class="rb-posts-section" id="rb-posts">
+      <hr class="rb-hr"/>
+      <h1 class="rb-home-posts-title" style="margin-top: 2rem;">My Blog Posts</h1>
+      {{ partial "list_partial.html" (dict "Pages" (where site.RegularPages "Section" "posts")) }}
+    </div> -->
+  </main>
+</div>
+{{ end }}

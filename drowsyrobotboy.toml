@@ -1,11 +1,11 @@
 baseURL = 'https://drowsyrobotboy.com'
 languageCode = 'en-us'
 title = 'drowsyrobotboy'
-theme = 'naarinja'
+theme = 'ragi'
 
 [params]
     # Brand assets (live in the site's static/images/)
-    logo = "/images/orange-rb.png"
+    logo = "/images/copper-rb.png"
     # No portrait on this persona's landing page (omit the param)
 
     # Typeface: Courier Prime for the drowsyrobotboy persona
@@ -13,7 +13,7 @@ theme = 'naarinja'
 
     # Dark mode: #222 background, #fff foreground
     mode = "dark"
-    colorAccent = "#FF7D00"
+    colorAccent = "#B87333"
     colorBg = "#222222"
     colorFg = "#ffffff"
 

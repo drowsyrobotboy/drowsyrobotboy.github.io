@@ -1,15 +1,15 @@
 baseURL = 'https://maruthisharma.com'
 languageCode = 'en-us'
 title = 'Maruthi Sharma Panchagnula'
-theme = 'naarinja'
+theme = 'ragi'
 
 [params]
     # Short name shown in the internal-page header (falls back to title)
     shortTitle = "Maruthi Sharma"
 
     # Brand assets (live in the site's static/images/)
-    logo = "/images/orange.png"
-    portrait = "/images/portrait.jpg"
+    logo = "/images/copper.png"
+    portrait = "/images/portrait-copper.jpg"
     heroRole = "Security Architect · Hyderabad, India"
 
     # Typeface: Ovo (default)
@@ -18,7 +18,7 @@ theme = 'naarinja'
     # Color mode + palette (passed to the theme; light for now).
     # Switch drowsyrobotboy.toml to mode = "dark" later without touching the theme.
     mode = "light"
-    colorAccent = "#FF7D00"
+    colorAccent = "#B87333"
     colorBg = "#ffffff"
     colorFg = "#222222"
 
